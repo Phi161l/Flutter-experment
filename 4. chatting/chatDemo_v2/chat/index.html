@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Single Chat</title>
+  <link rel="stylesheet" href="style.css" /> <!-- External CSS for styling -->
+</head>
+<body>
+  <h2>Single Chat</h2>
+
+  <!-- Display your own user ID -->
+  <div id="me">Your ID: …</div>
+
+  <!-- Dropdown to select which user to send a message to -->
+  <label>
+    Send to:
+    <select id="target">
+      <option value="" selected>— pick a user —</option>
+    </select>
+  </label>
+
+  <!-- Chat messages container -->
+  <div id="chat"></div>
+
+  <!-- Input box for typing message -->
+  <input id="msg" placeholder="Type your message..." />
+  <button id="sendBtn">Send</button>
+
+
+  <script src="./script.js"></script>
+</body>
+</html>

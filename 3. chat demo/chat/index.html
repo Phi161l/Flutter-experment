@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <h2>WebSocket Chat</h2>
+  <div id="chat"></div>
+  <input id="msg" placeholder="Type your message...">
+  <button onclick="send()">Send</button>
+
+  <script>
+    // Connect to WebSocket server
+    const ws = new WebSocket("ws://localhost:3000");
+
+    // Display messages from server
+    ws.onmessage = event => {
+      const chat = document.getElementById("chat");
+      const p = document.createElement("p");
+      p.textContent = event.data.toString();
+      chat.appendChild(p);
+      chat.scrollTop = chat.scrollHeight; // scroll to bottom
+    };
+
+    ws.onopen = () => console.log("Connected to WebSocket server");
+    ws.onclose = () => console.log("Disconnected from server");
+    ws.onerror = err => console.error("WebSocket error:", err);
+
+
+    // Send message to server
+    function send() {
+      const msgInput = document.getElementById("msg");
+      const msg = msgInput.value.trim();
+      if (msg) {
+        ws.send(msg.toString());
+        msgInput.value = ""; // clear input
+      }
+    }
+
+    // Send message on Enter key
+    document.getElementById("msg").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") send();
+    });
+  </script>
+</body>
+</html>
